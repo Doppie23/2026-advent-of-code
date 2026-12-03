@@ -19,14 +19,7 @@ for r, row in enumerate(rows):
 print(p1)
 
 
-def get(r, c):
-    if r >= len(rows) or r < 0:
-        return "."
-    row = rows[r]
-    if c >= len(row) or c < 0:
-        return "."
-    # print("Get: ", r, c, row[c])
-    return row[c]
+points = {(r, c) for r, row in enumerate(rows) for c, x in enumerate(row) if x == "#"}
 
 
 def debug(coords):
@@ -39,28 +32,21 @@ def debug(coords):
 
 
 p2 = 0
-for r, row in enumerate(rows):
-    for c, x in enumerate(row):
-        if x == ".":
+
+s_points = sorted(points)
+
+for i, (r1, c1) in enumerate(s_points):
+    for r2, c2 in s_points[i + 1 :]:
+        dr = r2 - r1
+        if dr > c1:
+            break
+
+        dc = c2 - c1
+        if dc <= 0:
             continue
-        for l in range(1, len(row)):
-            for dr in range(min(l, len(rows) - r)):
-                dc = l - dr
-                # get(r + dr, c + dc)
-                if (
-                    get(r + dr, c + dc) == "#"
-                    and get(r + dr + dc, c + dc - dr) == "#"
-                    and get(r + dc, c - dr) == "#"
-                ):
-                    # debug(
-                    #     [
-                    #         (r, c),
-                    #         (r + dr, c + dc),
-                    #         (r + dr + dc, c + dc - dr),
-                    #         (r + dc, c - dr),
-                    #     ]
-                    # )
-                    p2 += 1
+
+        if (r1 + dc, c1 - dr) in points and (r2 + dc, c2 - dr) in points:
+            p2 += 1
 
 
 print(p2)
