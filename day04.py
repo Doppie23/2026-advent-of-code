@@ -19,6 +19,8 @@ def go(r):
                 if c != "?":
                     x = c
                 i += size
+            if not valid:
+                break
         if valid:
             return size
     return len(r)
