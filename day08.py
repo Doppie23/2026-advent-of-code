@@ -1,7 +1,6 @@
 import functools
+from math import isqrt
 
-# def get_char_at(idx) str
-#
 # abcde
 #
 # abcde a
@@ -20,7 +19,6 @@ import functools
 # abcde acb | e            d            c       | c
 #           | 5+4: (3 + 2) 5+5: (3 + 1) 5+6 (3) | 5+7: (4 + 3)
 #
-# to determine x, in (x + _)
 # 1: 1-1
 # 2: 2-3
 # 3: 4-6
@@ -41,12 +39,14 @@ pass_len = int(rows[2].split(": ")[1])
 @functools.cache
 def char_at(idx):
     n = len(s)
+    if idx - 1 < n:
+        return s[idx - 1]
+
     i = idx - n
-    x = 1
-    while i - x > 0:
-        i -= x
-        x += 1
-    rem = i
+    x = (1 + isqrt(8 * i - 7)) // 2
+
+    a = x - 1
+    rem = i - (a * (a + 1)) // 2
 
     real_idx = x + x - rem
     if real_idx - 1 < n:
